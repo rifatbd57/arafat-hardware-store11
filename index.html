@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরাফাত ইলেকট্রো অ্যান্ড হার্ডওয়্যার — ই-কমার্স ও বিক্রয় পোর্টাল</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    .header-inner { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, .btn { cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; transition: 0.15s; }
+    button:hover { background: #f9fafb; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .container { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .section-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #e0f2fe; color: #0369a1; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+        .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .prod-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .prod-cat { font-size: 0.75rem; color: var(--primary); font-weight: 700; }
+    .prod-name { font-size: 1rem; font-weight: 700; margin: 4px 0; }
+    .prod-price { font-size: 1.05rem; font-weight: 800; color: var(--primary-dark); margin: 6px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; color: #374151; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #f9fafb; font-weight: 700; }
+    .auto-msg-box { background: #f0fdf4; border: 1px dashed var(--success); border-radius: 10px; padding: 12px; margin-top: 10px; }
+    .hidden { display: none !important; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #111827; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">আরাফাত ইলেকট্রো অ্যান্ড হার্ডওয়্যার</div>
+        <div class="brand-sub" id="sessionStatus">স্ট্যাটাস: গেস্ট ক্রেতা (আইডি ছাড়াই ক্রয় সক্রিয়)</div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-primary" onclick="showTab('tab1')">১. দোকান ও ক্রয়</button>
+        <button onclick="showTab('tab2')">২. কার্ট ও অর্ডার</button>
+        <button onclick="showTab('tab3')">৩. বিক্রয়ের রিকোয়েস্ট</button>
+        <button onclick="showTab('tab4')">৪. অ্যাডমিন প্যানেল</button>
+        <button class="btn-accent" onclick="showTab('tab5')">৫. সেলসম্যান ও অটো-মেসেজ</button>
+      </div>
+    </div>
+  </header>
+    <div class="container">
+    <!-- ১ নম্বর: দোকান ও আইডি ছাড়াই ক্রয় -->
+    <section id="tab1" class="panel">
+      <div class="section-title">
+        <span>১. হার্ডওয়্যার ও ইলেকট্রনিক্স পণ্য (আইডি ছাড়াই ক্রয় করুন)</span>
+        <div>
+          <input id="searchInput" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()" style="width:180px; display:inline-block;" />
+        </div>
+      </div>
+      <div id="productList" class="grid-products"></div>
+    </section>
+
+    <!-- ২ নম্বর: কার্ট ও অর্ডার -->
+    <section id="tab2" class="panel hidden">
+      <div class="section-title"><span>২. শপিং কার্ট ও অর্ডার ফর্ম (কোনো আইডি লাগবে না)</span></div>
+      <div id="cartTableWrap"></div>
+      <div class="panel" style="margin-top:14px; background:#fafafa;">
+        <h3 style="margin-bottom:10px;">ক্রেতার অর্ডার তথ্য</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>ক্রেতার নাম *</label>
+            <input id="custName" placeholder="আপনার নাম লিখুন" />
+          </div>
+          <div class="form-group">
+            <label>মোবাইল নম্বর *</label>
+            <input id="custPhone" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ঠিকানা *</label>
+          <input id="custAddress" placeholder="গ্রাম/এলাকা, থানা, জেলা" />
+        </div>
+        <button class="btn-primary" onclick="placeOrder()">অর্ডার কনফার্ম করুন</button>
+      </div>
+      <div id="orderAutoMsgWrap" class="hidden"></div>
+    </section>
+
+    <!-- ৩ নম্বর: পণ্য বিক্রয়ের রিকোয়েস্ট -->
+    <section id="tab3" class="panel hidden">
+      <div class="section-title">
+        <span>৩. পণ্য বিক্রয়ের রিকোয়েস্ট পাঠান (সরাসরি অ্যাডমিনের কাছে যাবে)</span>
+        <span class="badge badge-warn">রিকোয়েস্ট অনুমোদনের পর দোকানে বসানো হবে</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        যেকোনো ব্যক্তি বা সেলসম্যান এখান থেকে নিজের পণ্য বিক্রয়ের জন্য রিকোয়েস্ট পাঠাতে পারবেন। রিকোয়েস্ট জমা হলে অ্যাডমিন প্যানেলে চলে আসবে এবং অ্যাডমিন চাইলে তা সরাসরি দোকানের তালিকায় বসিয়ে দিতে পারবেন।
+      </p>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>বিক্রেতা / সেলসম্যানের নাম *</label>
+          <input id="sellReqName" placeholder="নাম লিখুন" />
+        </div>
+        <div class="form-group">
+          <label>ফোন নম্বর *</label>
+          <input id="sellReqPhone" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label>পণ্যের নাম *</label>
+          <input id="sellReqProd" placeholder="যেমন: ১০০ ওয়াট সোলার প্যানেল / ক্যাবিনেট" />
+        </div>
+        <div class="form-group">
+          <label>ক্যাটাগরি ও দাম (টাকা) *</label>
+          <input id="sellReqPrice" type="number" placeholder="যেমন: 1200" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>পণ্যের বিবরণ / নোট</label>
+        <textarea id="sellReqNote" rows="2" placeholder="অবস্থা, পরিমাণ বা অতিরিক্ত তথ্য..."></textarea>
+      </div>
+      <button class="btn-success" onclick="submitSellRequest()">বিক্রয়ের রিকোয়েস্ট জমা দিন ও অটো-মেসেজ তৈরি করুন</button>
+      <div id="sellReqAutoMsgWrap" class="hidden"></div>
+    </section>
+
+    <!-- ৪ নম্বর: অ্যাডমিন প্যানেল (শুধু আপনার প্রবেশাধিকার ও পাসওয়ার্ড পরিবর্তন) -->
+    <section id="tab4" class="panel hidden">
+      <div class="section-title">
+        <span>৪. অ্যাডমিন প্যানেল (শুধু মালিকের প্রবেশাধিকার)</span>
+        <span class="badge" id="adminLockBadge">লক করা আছে</span>
+      </div>
+      <div id="adminLoginBox">
+        <p style="font-size:0.88rem; margin-bottom:10px;">
+          সেলসম্যান বা অন্য কেউ অ্যাডমিন প্যানেলে ঢুকতে পারবে না। অ্যাডমিন প্যানেলে ঢুকতে আপনার পিন কোড দিন।
+        </p>
+        <div style="display:flex; gap:8px; max-width:320px;">
+          <input id="adminPinInput" type="password" placeholder="অ্যাডমিন পিন লিখুন" />
+          <button class="btn-primary" onclick="loginAdmin()">প্রবেশ করুন</button>
+        </div>
+      </div>
+
+      <div id="adminDashboard" class="hidden">
+        <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="badge badge-ok">অ্যাডমিন হিসেবে লগইন আছেন</span>
+          <button class="btn-danger" onclick="logoutAdmin()">লগআউট</button>
+        </div>
+
+        <div class="panel" style="background:#f9fafb;">
+          <h3 style="margin-bottom:10px;">আগত বিক্রয় রিকোয়েস্ট (এখান থেকে সরাসরি দোকানে বসান)</h3>
+          <div id="adminSellReqList"></div>
+        </div>
+
+        <div class="panel" style="background:#f9fafb;">
+          <h3 style="margin-bottom:10px;">নতুন পণ্য সরাসরি যুক্ত করুন</h3>
+          <div class="grid-2">
+            <div class="form-group"><label>পণ্যের নাম</label><input id="newProdName" /></div>
+            <div class="form-group"><label>ক্যাটাগরি</label><input id="newProdCat" placeholder="ইলেকট্রনিক্স / হার্ডওয়্যার" /></div>
+            <div class="form-group"><label>দাম (টাকা)</label><input id="newProdPrice" type="number" /></div>
+            <div class="form-group"><label>স্টক</label><input id="newProdStock" type="number" value="10" /></div>
+          </div>
+          <button class="btn-primary" onclick="addProductDirect()">পণ্য যুক্ত করুন</button>
+        </div>
+
+        <div class="panel" style="background:#f9fafb;">
+          <h3 style="margin-bottom:10px;">ক্রেতাদের অর্ডার তালিকা</h3>
+          <div id="adminOrdersList"></div>
+        </div>
+
+        <div class="panel" style="background:#f9fafb;">
+          <h3 style="margin-bottom:10px;">অ্যাডমিন প্যানেলের পাসওয়ার্ড / পিন পরিবর্তন</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>বর্তমান পাসওয়ার্ড / পিন *</label>
+              <input id="currentAdminPinInput" type="password" placeholder="বর্তমান পিন লিখুন" />
+            </div>
+            <div class="form-group">
+              <label>নতুন পাসওয়ার্ড / পিন *</label>
+              <input id="newAdminPinInput" type="password" placeholder="নতুন পিন লিখুন (কমপক্ষে ৪ অক্ষর)" />
+            </div>
+            <div class="form-group">
+              <label>নতুন পাসওয়ার্ড আবার লিখুন *</label>
+              <input id="confirmAdminPinInput" type="password" placeholder="আবার লিখুন" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" onclick="changeAdminPin()">পাসওয়ার্ড পরিবর্তন করুন</button>
+            <button onclick="resetAdminPinToDefault()">ডিফল্ট পিন (2026) রিসেট করুন</button>
+          </div>
+        </div>
+      </div>
+    </section>
+        <!-- ৫ নম্বর লিংক: সেলসম্যান আইডি ও সংক্ষিপ্ত অটো-মেসেজ -->
+    <section id="tab5" class="panel hidden">
+      <div class="section-title">
+        <span>৫. সেলসম্যান অ্যাকাউন্ট ও সংক্ষিপ্ত অটো-মেসেজ সেন্টার</span>
+        <span class="badge badge-ok">সেলসম্যান পোর্টাল</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel" style="background:#f9fafb; margin-bottom:0;">
+          <h3 style="margin-bottom:10px;">নতুন সেলসম্যান আইডি খুলুন</h3>
+          <div class="form-group">
+            <label>ফোন নাম্বার *</label>
+            <input id="smRegPhone" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>ইউজারনেম *</label>
+            <input id="smRegUser" placeholder="যেমন: salesman01" />
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড *</label>
+            <input id="smRegPass" type="password" placeholder="পাসওয়ার্ড দিন" />
+          </div>
+          <button class="btn-primary" onclick="registerSalesman()">আইডি তৈরি করুন</button>
+        </div>
+
+        <div class="panel" style="background:#f9fafb; margin-bottom:0;">
+          <h3 style="margin-bottom:10px;">সেলসম্যান লগইন (ইউজারনেম ও পাসওয়ার্ড)</h3>
+          <div class="form-group">
+            <label>ইউজারনেম *</label>
+            <input id="smLoginUser" placeholder="আপনার ইউজারনেম" />
+          </div>
+          <div class="form-group">
+            <label>পাসওয়ার্ড *</label>
+            <input id="smLoginPass" type="password" placeholder="আপনার পাসওয়ার্ড" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-success" onclick="loginSalesman()">সেলসম্যান হিসেবে লগইন</button>
+            <button class="btn-danger" onclick="logoutSalesman()">লগআউট</button>
+          </div>
+          <div id="salesmanPanelBox" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <p style="font-size:0.86rem; font-weight:700; color:var(--success); margin-bottom:8px;">
+              আপনি সেলসম্যান হিসেবে লগইন আছেন (অ্যাডমিন প্যানেলে প্রবেশাধিকার সীমাবদ্ধ)।
+            </p>
+            <p style="font-size:0.84rem; color:var(--muted);">
+              আপনি "১. দোকান ও ক্রয়" এবং "৩. বিক্রয়ের রিকোয়েস্ট" থেকে পণ্য বিক্রয়ের কাজ করতে পারবেন।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auto-msg-box">
+        <h3 style="margin-bottom:6px; color:var(--success);">সংক্ষিপ্ত অটো-মেসেজ (সালামসহ)</h3>
+        <p style="font-size:0.84rem; color:#374151; margin-bottom:8px;">
+          কেউ পণ্য বিক্রয়ের জন্য এলে বা অর্ডার দিলে নিচের সালামসহ সংক্ষিপ্ত মেসেজটি তৈরি হবে এবং এক ক্লিকে কপি বা WhatsApp-এ পাঠানো যাবে:
+        </p>
+        <textarea id="globalAutoMsgText" rows="2" readonly>আসসালামু আলাইকুম। আমাদের প্রতিনিধি এখন ব্যস্ত আছে, একটু সময় পরে আপনার মেসেজের উত্তর দেবে।</textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="copyText('globalAutoMsgText')">মেসেজ কপি করুন</button>
+          <button class="btn-success" onclick="sendWhatsAppAutoMsg('globalAutoMsgText')">WhatsApp-এ পাঠান</button>
+        </div>
+      </div>
+    </section>
+  </div>
+    <script>
+    const DEFAULT_ADMIN_PIN = "2026";
+    const AUTO_REPLY_MSG = "আসসালামু আলাইকুম। আমাদের প্রতিনিধি এখন ব্যস্ত আছে, একটু সময় পরে আপনার মেসেজের উত্তর দেবে।";
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "কপার তার (১.৫ আরএম)", category: "ইলেকট্রনিক্স", price: 1450, stock: 25 },
+      { id: 2, name: "ডিজিটাল মাল্টিমিটার", category: "ইলেকট্রনিক্স", price: 950, stock: 15 },
+      { id: 3, name: "হাই-টর্ক ড্রিল মেশিন", category: "হার্ডওয়্যার", price: 3200, stock: 8 },
+      { id: 4, name: "সকেট ও সুইচ বোর্ড সেট", category: "হার্ডওয়্যার", price: 680, stock: 30 }
+    ];
+
+    let state = JSON.parse(localStorage.getItem("arafat_hw_state_v5") || "null") || {
+      products: DEFAULT_PRODUCTS,
+      cart: [],
+      orders: [],
+      sellRequests: [],
+      salesmen: [],
+      currentSalesman: null,
+      adminLoggedIn: false,
+      adminPin: DEFAULT_ADMIN_PIN
+    };
+
+    if (!state.adminPin) {
+      state.adminPin = DEFAULT_ADMIN_PIN;
+    }
+
+    function saveState() {
+      localStorage.setItem("arafat_hw_state_v5", JSON.stringify(state));
+      updateHeaderStatus();
+    }
+
+    function toast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function showTab(tabId) {
+      ["tab1", "tab2", "tab3", "tab4", "tab5"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+      if (tabId === "tab1") renderProducts();
+      if (tabId === "tab2") renderCart();
+      if (tabId === "tab4") renderAdmin();
+      if (tabId === "tab5") renderSalesmanUI();
+    }
+
+    function updateHeaderStatus() {
+      const el = document.getElementById("sessionStatus");
+      if (state.adminLoggedIn) {
+        el.textContent = "স্ট্যাটাস: অ্যাডমিন (মালিক লগইন)";
+      } else if (state.currentSalesman) {
+        el.textContent = "স্ট্যাটাস: সেলসম্যান (" + state.currentSalesman.username + " | ফোন: " + state.currentSalesman.phone + ")";
+      } else {
+        el.textContent = "স্ট্যাটাস: গেস্ট ক্রেতা (আইডি ছাড়াই ক্রয় সক্রিয়)";
+      }
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase();
+      const wrap = document.getElementById("productList");
+      const list = state.products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+      if (!list.length) {
+        wrap.innerHTML = "<p>কোনো পণ্য পাওয়া যায়নি।</p>";
+        return;
+      }
+      wrap.innerHTML = list.map(p => `
+        <div class="prod-card">
+          <div>
+            <div class="prod-cat">${p.category}</div>
+            <div class="prod-name">${p.name}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">স্টক: ${p.stock} পিস</div>
+          </div>
+          <div>
+            <div class="prod-price">৳ ${p.price}</div>
+            <button class="btn-primary" style="width:100%;" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const item = state.cart.find(c => c.id === id);
+      if (item) item.qty += 1;
+      else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      saveState();
+      toast(prod.name + " কার্টে যুক্ত হয়েছে");
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById("cartTableWrap");
+      if (!state.cart.length) {
+        wrap.innerHTML = "<p>কার্ট খালি আছে। ১ নম্বর সেকশন থেকে পণ্য যোগ করুন।</p>";
+        return;
+      }
+      let total = 0;
+      const rows = state.cart.map((c, idx) => {
+        const sub = c.price * c.qty;
+        total += sub;
+        return `<tr>
+          <td>${c.name}</td>
+          <td>৳ ${c.price}</td>
+          <td>${c.qty}</td>
+          <td>৳ ${sub}</td>
+          <td><button class="btn-danger" onclick="removeCart(${idx})">বাদ</button></td>
+        </tr>`;
+      }).join("");
+      wrap.innerHTML = `<table>
+        <thead><tr><th>পণ্য</th><th>দাম</th><th>পরিমাণ</th><th>মোট</th><th>অ্যাকশন</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table><p style="margin-top:8px; font-weight:800;">সর্বমোট: ৳ ${total}</p>`;
+    }
+
+    function removeCart(idx) {
+      state.cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function buildAutoMsgBoxHtml(idPrefix, phone) {
+      return `<div class="auto-msg-box">
+        <div style="font-weight:700; color:var(--success); margin-bottom:6px;">সংক্ষিপ্ত অটো-মেসেজ প্রস্তুত</div>
+        <textarea id="${idPrefix}" rows="2" data-phone="${phone || ""}">${AUTO_REPLY_MSG}</textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="copyText('${idPrefix}')">কপি করুন</button>
+          <button class="btn-success" onclick="sendWhatsAppAutoMsg('${idPrefix}')">WhatsApp-এ পাঠান</button>
+        </div>
+      </div>`;
+    }
+
+    function placeOrder() {
+      if (!state.cart.length) return toast("আগে কার্টে পণ্য যোগ করুন");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      if (!name || !phone || !address) return toast("ক্রেতার নাম, মোবাইল ও ঠিকানা দিন");
+
+      const total = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      state.orders.unshift({
+        id: "ORD-" + Date.now().toString().slice(-5),
+        customer: name,
+        phone,
+        address,
+        total,
+        bySalesman: state.currentSalesman ? state.currentSalesman.username : "ক্রেতা (আইডি ছাড়া)",
+        items: [...state.cart],
+        time: new Date().toLocaleString("bn-BD")
+      });
+      state.cart = [];
+      saveState();
+      renderCart();
+      toast("অর্ডার সফলভাবে জমা হয়েছে!");
+
+      const msgWrap = document.getElementById("orderAutoMsgWrap");
+      msgWrap.classList.remove("hidden");
+      msgWrap.innerHTML = buildAutoMsgBoxHtml("orderMsgArea", phone);
+    }
+
+    function submitSellRequest() {
+      const name = document.getElementById("sellReqName").value.trim();
+      const phone = document.getElementById("sellReqPhone").value.trim();
+      const prodName = document.getElementById("sellReqProd").value.trim();
+      const price = Number(document.getElementById("sellReqPrice").value);
+      const note = document.getElementById("sellReqNote").value.trim();
+      if (!name || !phone || !prodName || !price) return toast("সব প্রয়োজনীয় তথ্য পূরণ করুন");
+
+      state.sellRequests.unshift({
+        id: "REQ-" + Date.now().toString().slice(-5),
+        sellerName: name,
+        phone,
+        prodName,
+        price,
+        note,
+        status: "অপেক্ষমাণ (অ্যাডমিনের কাছে এসেছে)",
+        time: new Date().toLocaleString("bn-BD")
+      });
+      saveState();
+      document.getElementById("sellReqProd").value = "";
+      document.getElementById("sellReqPrice").value = "";
+      document.getElementById("sellReqNote").value = "";
+      toast("বিক্রয়ের রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!");
+
+      const msgWrap = document.getElementById("sellReqAutoMsgWrap");
+      msgWrap.classList.remove("hidden");
+      msgWrap.innerHTML = buildAutoMsgBoxHtml("sellMsgArea", phone);
+    }
+
+    function loginAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const activePin = state.adminPin || DEFAULT_ADMIN_PIN;
+      if (pin !== activePin) return toast("ভুল অ্যাডমিন পিন! শুধু মালিক প্রবেশ করতে পারবেন।");
+      state.adminLoggedIn = true;
+      state.currentSalesman = null;
+      document.getElementById("adminPinInput").value = "";
+      saveState();
+      renderAdmin();
+      toast("অ্যাডমিন প্যানেলে স্বাগতম");
+    }
+
+    function logoutAdmin() {
+      state.adminLoggedIn = false;
+      saveState();
+      renderAdmin();
+      toast("অ্যাডমিন লগআউট হয়েছে");
+    }
+
+    function changeAdminPin() {
+      const currentInput = document.getElementById("currentAdminPinInput").value.trim();
+      const newPinInput = document.getElementById("newAdminPinInput").value.trim();
+      const confirmPinInput = document.getElementById("confirmAdminPinInput").value.trim();
+      const activePin = state.adminPin || DEFAULT_ADMIN_PIN;
+
+      if (currentInput !== activePin) return toast("বর্তমান পাসওয়ার্ড/পিন সঠিক নয়!");
+      if (newPinInput.length < 4) return toast("নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের দিন");
+      if (newPinInput !== confirmPinInput) return toast("নতুন পাসওয়ার্ড দুবার এক রকম হয়নি!");
+
+      state.adminPin = newPinInput;
+      saveState();
+      document.getElementById("currentAdminPinInput").value = "";
+      document.getElementById("newAdminPinInput").value = "";
+      document.getElementById("confirmAdminPinInput").value = "";
+      toast("অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!");
+    }
+
+    function resetAdminPinToDefault() {
+      state.adminPin = DEFAULT_ADMIN_PIN;
+      saveState();
+      toast("অ্যাডমিন পিন রিসেট হয়ে 2026 করা হয়েছে");
+    }
+
+    function renderAdmin() {
+      const lockBadge = document.getElementById("adminLockBadge");
+      const loginBox = document.getElementById("adminLoginBox");
+      const dash = document.getElementById("adminDashboard");
+
+      if (!state.adminLoggedIn) {
+        lockBadge.textContent = "লক করা আছে";
+        lockBadge.className = "badge badge-warn";
+        loginBox.classList.remove("hidden");
+        dash.classList.add("hidden");
+        return;
+      }
+
+      lockBadge.textContent = "অ্যাডমিন সক্রিয়";
+      lockBadge.className = "badge badge-ok";
+      loginBox.classList.add("hidden");
+      dash.classList.remove("hidden");
+
+      const reqWrap = document.getElementById("adminSellReqList");
+      if (!state.sellRequests.length) {
+        reqWrap.innerHTML = "<p>কোনো নতুন বিক্রয় রিকোয়েস্ট আসেনি।</p>";
+      } else {
+        reqWrap.innerHTML = `<table>
+          <thead><tr><th>বিক্রেতা ও ফোন</th><th>পণ্য ও দাম</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead>
+          <tbody>${state.sellRequests.map((r, i) => `
+            <tr>
+              <td><strong>${r.sellerName}</strong><br/>${r.phone}</td>
+              <td><strong>${r.prodName}</strong><br/>৳ ${r.price}</td>
+              <td>${r.status}</td>
+              <td>
+                <button class="btn-success" onclick="placeRequestIntoStore(${i})">অ্যাডমিনে বসিয়ে দিন</button>
+              </td>
+            </tr>
+          `).join("")}</tbody>
+        </table>`;
+      }
+
+      const ordWrap = document.getElementById("adminOrdersList");
+      if (!state.orders.length) {
+        ordWrap.innerHTML = "<p>এখনো কোনো অর্ডার আসেনি।</p>";
+      } else {
+        ordWrap.innerHTML = `<table>
+          <thead><tr><th>অর্ডার আইডি</th><th>ক্রেতা</th><th>মোট</th><th>মাধ্যম</th></tr></thead>
+          <tbody>${state.orders.map(o => `
+            <tr>
+              <td>${o.id}</td>
+              <td>${o.customer} (${o.phone})</td>
+              <td>৳ ${o.total}</td>
+              <td>${o.bySalesman}</td>
+            </tr>
+          `).join("")}</tbody>
+        </table>`;
+      }
+    }
+
+    function placeRequestIntoStore(idx) {
+      const req = state.sellRequests[idx];
+      if (!req) return;
+      state.products.unshift({
+        id: Date.now(),
+        name: req.prodName,
+        category: "বিক্রেতা পণ্য",
+        price: req.price,
+        stock: 10
+      });
+      req.status = "দোকানে বসানো হয়েছে";
+      saveState();
+      renderAdmin();
+      renderProducts();
+      toast(req.prodName + " দোকানের তালিকায় বসানো হয়েছে!");
+    }
+
+    function addProductDirect() {
+      const name = document.getElementById("newProdName").value.trim();
+      const cat = document.getElementById("newProdCat").value.trim() || "হার্ডওয়্যার";
+      const price = Number(document.getElementById("newProdPrice").value);
+      const stock = Number(document.getElementById("newProdStock").value) || 1;
+      if (!name || !price) return toast("পণ্যের নাম ও দাম দিন");
+      state.products.unshift({ id: Date.now(), name, category: cat, price, stock });
+      document.getElementById("newProdName").value = "";
+      document.getElementById("newProdPrice").value = "";
+      saveState();
+      renderProducts();
+      toast("নতুন পণ্য যুক্ত হয়েছে");
+    }
+
+    function registerSalesman() {
+      const phone = document.getElementById("smRegPhone").value.trim();
+      const username = document.getElementById("smRegUser").value.trim();
+      const password = document.getElementById("smRegPass").value.trim();
+      if (!phone || !username || !password) return toast("ফোন নাম্বার, ইউজারনেম ও পাসওয়ার্ড দিন");
+      if (state.salesmen.some(s => s.username === username)) return toast("এই ইউজারনেমটি আগে থেকেই আছে");
+      state.salesmen.push({ phone, username, password });
+      document.getElementById("smRegPhone").value = "";
+      document.getElementById("smRegUser").value = "";
+      document.getElementById("smRegPass").value = "";
+      saveState();
+      toast("সেলসম্যান আইডি তৈরি হয়েছে! এখন লগইন করতে পারেন।");
+    }
+
+    function loginSalesman() {
+      const username = document.getElementById("smLoginUser").value.trim();
+      const password = document.getElementById("smLoginPass").value.trim();
+      const found = state.salesmen.find(s => s.username === username && s.password === password);
+      if (!found) return toast("ইউজারনেম বা পাসওয়ার্ড সঠিক নয়");
+      state.adminLoggedIn = false;
+      state.currentSalesman = found;
+      saveState();
+      renderSalesmanUI();
+      toast("সেলসম্যান হিসেবে লগইন সফল হয়েছে");
+    }
+
+    function logoutSalesman() {
+      state.currentSalesman = null;
+      saveState();
+      renderSalesmanUI();
+      toast("সেলসম্যান লগআউট হয়েছে");
+    }
+
+    function renderSalesmanUI() {
+      const box = document.getElementById("salesmanPanelBox");
+      if (state.currentSalesman) box.classList.remove("hidden");
+      else box.classList.add("hidden");
+    }
+
+    function copyText(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard?.writeText(el.value).catch(() => {});
+      el.select();
+      document.execCommand("copy");
+      toast("মেসেজ কপি করা হয়েছে");
+    }
+
+    function sendWhatsAppAutoMsg(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = encodeURIComponent(el.value);
+      const phone = (el.getAttribute("data-phone") || "").replace(/\D/g, "");
+      const url = phone ? `https://wa.me/88${phone.startsWith("0") ? phone : "0" + phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank");
+    }
+
+    renderProducts();
+    updateHeaderStatus();
+  </script>
+</body>
+</html>
